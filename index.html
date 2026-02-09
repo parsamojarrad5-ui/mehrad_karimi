@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بازی حدس ضرب المثل</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            padding: 50px;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 24px;
+            color: green;
+        }
+        #wrong {
+            color: red;
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+    <h1>بازی حدس ضرب المثل</h1>
+    <p>بخش اول ضرب المثل را حدس بزنید:</p>
+    <h2 id="phrase"></h2>
+    <input type="text" id="guess" placeholder="حدس شما">
+    <button onclick="checkGuess()">حدس زدن</button>
+    <div id="result"></div>
+    <div id="wrong"></div>
+    
+    <h2>توضیحات</h2>
+    <p>این بازی توسط مهراد کریمی ساخته شده با کمک همکلاسی عزیزم پارسا مجرد</p>
+    
+    <script>
+        const sayings = [
+            { full: "از این شاخه به آن شاخه پریدن", part: "از این شاخه به آن" },
+            { full: "آب از سر گذشته", part: "آب از سر" },
+            { full: "دسترسی به چیزی", part: "دسترسی به" },
+            { full: "تا دلت بخواهد", part: "تا دلت" },
+            { full: "هر کسی را بهر کاری ساخته‌اند", part: "هر کسی را بهر" }
+        ];
+
+        let currentSaying = {};
+
+        function newSaying() {
+            currentSaying = sayings[Math.floor(Math.random() * sayings.length)];
+            document.getElementById("phrase").innerText = currentSaying.part;
+            document.getElementById("guess").value = '';
+            document.getElementById("result").innerText = '';
+            document.getElementById("wrong").innerText = '';
+        }
+
+        function checkGuess() {
+            const userGuess = document.getElementById("guess").value.trim();
+            if (userGuess === currentSaying.full) {
+                document.getElementById("result").innerText = "صحیح است! 👍";
+                setTimeout(newSaying, 2000); // New phrase after 2 seconds
+            } else {
+                document.getElementById("wrong").innerText = "اشتباه است. دوباره تلاش کنید!";
+            }
+        }
+
+        window.onload = newSaying;
+    </script>
+</body>
+</html>
